@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christopher Madril</title>
+  <meta name="description" content="Christopher Madril — Game Developer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#top" class="brand">CM</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="https://www.linkedin.com/in/christopher-madril-493322220/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <!-- Put your photo at images/me.jpg -->
+      <div class="photo">
+        <img src="images/me.png" alt="Photo of Christopher Madril" onerror="this.remove()" />
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow">Game Developer</p>
+        <h1>Hi, I'm Christopher.</h1>
+        <p class="lead">
+          I build games and interactive systems in Unity and C#, and I like making
+          things in real life too, like miniatures, board games, and action figures!
+        </p>
+        <a class="button" href="https://www.linkedin.com/in/christopher-madril-493322220/" target="_blank" rel="noopener">
+          Connect on LinkedIn →
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="section-sub">A few things I've been working on.</p>
+
+      <div class="grid">
+
+        <a class="card" href="projects/tinker-battles.html">
+          <div class="thumb">
+            <img src="images/projects/tinkerBattles.png" alt="Unity DOTS game screenshot" onerror="this.remove()" />
+          </div>
+          <div class="card-body">
+            <h3>Tinker Battles</h3>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>DOTS</li></ul>
+            <p>Combat, effects, AI targeting, and A* pathfinding systems built on Unity's data-oriented tech stack.</p>
+            <span class="more">Read more →</span>
+          </div>
+        </a>
+
+        <a class="card" href="projects/custom-vtuber.html">
+          <div class="thumb">
+            <img src="images/projects/vtuber.png" alt="Face tracking avatar" onerror="this.remove()" />
+          </div>
+          <div class="card-body">
+            <h3>Custom VTuber</h3>
+            <ul class="tags"><li>Python</li><li>MediaPipe</li><li>Unity</li></ul>
+            <p>A custom-built VTuber system using Google MediaPipe and Unity.</p>
+            <span class="more">Read more →</span>
+          </div>
+        </a>
+
+        <a class="card" href="projects/warsouls.html">
+          <div class="thumb">
+            <img src="images/projects/warSouls.png" alt="Warsouls miniatures" onerror="this.remove()" />
+          </div>
+          <div class="card-body">
+            <h3>Warsouls</h3>
+            <ul class="tags"><li>Game Design</li><li>3D Printing</li></ul>
+            <p>An original miniature wargame set in the world of Alma.</p>
+            <span class="more">Read more →</span>
+          </div>
+        </a>
+
+        <a class="card" href="projects/arduino-projects.html">
+          <div class="thumb">
+            <img src="images/projects/arduino.png" alt="Arduino Projects" onerror="this.remove()" />
+          </div>
+          <div class="card-body">
+            <h3>Arduino Projects</h3>
+            <ul class="tags"><li>C++</li><li>3D Printing</li></ul>
+            <p>A collection of projects using Arduinos and other electronics to make interactive experiences!</p>
+            <span class="more">Read more →</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="about">
+      <h2>About</h2>
+      <p>
+        My name is Christopher Madril. I'm currently a student at The University of Arizona,
+        majoring in Game Design and Development and minoring in Computer Science, and I'm graduating in Spring '27.
+        I love making games, from digital to analog. I make it all! Right now, I'm finishing up "Tinker Battles,"
+        the first game to be published under my own game studio!
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Christopher Madril</p>
+    <a href="https://www.linkedin.com/in/christopher-madril-493322220/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

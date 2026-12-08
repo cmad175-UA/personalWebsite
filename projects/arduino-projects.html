@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino Projects · Christopher Madril</title>
+  <meta name="description" content="A collection of projects using Arduinos and other electronics to make interactive experiences!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <a href="../index.html" class="brand">CM</a>
+    <nav>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="https://www.linkedin.com/in/christopher-madril-493322220/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main class="project-page">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <!-- ===== TITLE ===== -->
+    <h1>Arduino Projects</h1>
+    <ul class="tags"><li>C++</li><li>3D Printing</li></ul>
+    <p class="lead">A collection of projects using Arduinos and other electronics to make interactive experiences!</p>
+
+    <div class="thumb hero-image">
+      <img src="../images/projects/arduino.png" alt="Arduino projects" onerror="this.remove()" />
+    </div>
+
+    <!--
+      EDIT BELOW: each <section> is one block of the page.
+      Delete any section you don't need, or copy one to add more.
+    -->
+
+    <section>
+      <h2>Overview</h2>
+      <p>What is this project, and why did you make it? A short paragraph or two works well here.</p>
+    </section>
+
+    <section>
+      <h2>What I Built</h2>
+      <ul class="bullets">
+        <li>A feature or system you built and what it does</li>
+        <li>Another feature</li>
+        <li>Something you're especially proud of</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Challenges &amp; What I Learned</h2>
+      <p>A problem you ran into, how you solved it, and what you'd do differently next time.</p>
+    </section>
+
+    <section>
+      <h2>Gallery</h2>
+      <!-- Put extra images in images/projects/arduino-projects/ named 1.png, 2.png, 3.png (or change the paths) -->
+      <div class="gallery">
+        <figure class="gallery-item">
+          <div class="thumb"><img src="../images/projects/arduino-projects/1.png" alt="" onerror="this.remove()" />
+            <span class="placeholder">images/projects/arduino-projects/1.png</span></div>
+          <figcaption>Caption for this image</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <div class="thumb"><img src="../images/projects/arduino-projects/2.png" alt="" onerror="this.remove()" />
+            <span class="placeholder">images/projects/arduino-projects/2.png</span></div>
+          <figcaption>Caption for this image</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <div class="thumb"><img src="../images/projects/arduino-projects/3.png" alt="" onerror="this.remove()" />
+            <span class="placeholder">images/projects/arduino-projects/3.png</span></div>
+          <figcaption>Caption for this image</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <!-- Replace # with real links (GitHub, itch.io, YouTube, MyMiniFactory…), or delete this section -->
+      <div class="links">
+        <a class="button" href="#" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="button button-outline" href="#" target="_blank" rel="noopener">Watch a demo</a>
+      </div>
+    </section>
+
+    <a class="back" href="../index.html#projects">← Back to all projects</a>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Christopher Madril</p>
+    <a href="https://www.linkedin.com/in/christopher-madril-493322220/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

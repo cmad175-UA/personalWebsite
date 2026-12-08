@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tinker Battles · Christopher Madril</title>
+  <meta name="description" content="Combat, effects, AI targeting, and A* pathfinding systems built on Unity's data-oriented tech stack." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <a href="../index.html" class="brand">CM</a>
+    <nav>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="https://www.linkedin.com/in/christopher-madril-493322220/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main class="project-page">
+    <a class="back" href="../index.html#projects">← All projects</a>
+
+    <!-- ===== TITLE ===== -->
+    <h1>Tinker Battles</h1>
+    <ul class="tags"><li>Unity</li><li>C#</li><li>DOTS</li></ul>
+    <p class="lead">Combat, effects, and A* pathfinding systems built on Unity's data-oriented tech stack.</p>
+
+    <div class="thumb hero-image">
+      <img src="../images/projects/tinkerBattles.png" alt="Tinker Battles screenshot" onerror="this.remove()" />
+    </div>
+
+
+    <section>
+      <h2>Overview</h2>
+      <p>Tinker Battles is an auto-battler mobile game coming soon to the App Store!
+      The player takes on the role of a tinkerer who builds toys and sends them into the Tinker Arena
+      to fight other tinkerers. The game is made in Unity and uses Unity DOTS to create extremely
+      performant systems that can handle many entities on mobile devices!</p>
+    </section>
+
+    <section>
+      <h2>What I Built</h2>
+      <ul class="bullets">
+        <li>A utility system that runs the toys' autonomous behavior.</li>
+        <li>An effect system that works with the utility system.</li>
+        <li>A custom animation system built with Rukhanka.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Challenges &amp; What I Learned</h2>
+      <p>This was my first project using DOTS, so I had to learn a new approach to game development.
+      Early on, I made many mistakes that caused some pain later in development. Most of these problems came
+      from my lack of experience with structural changes in parallel systems. With that knowledge in hand, when
+      I take on a DOTS project now, I can architect parallel-ready systems from the get-go.</p>
+      <p>The biggest problem I faced during development was the lack of animation support in DOTS.
+      Originally, I thought that just buying Rukhanka would solve all of my problems, but it didn't fully.
+      The main challenge was translating a utility system to the Mecanim state machine. I solved this by
+      creating a new system altogether, using Rukhanka to animate frame by frame based on my own custom logic.</p>
+    </section>
+
+    <section>
+      <h2>Gallery</h2>
+      <!-- Put extra images in images/projects/tinker-battles/ named 1.PNG, 2.PNG, 3.PNG. The "phone" class on the gallery below shapes the frames for portrait phone screenshots -->
+      <div class="gallery phone">
+        <figure class="gallery-item">
+          <div class="thumb"><img src="../images/projects/tinker-battles/1.PNG" alt="" onerror="this.remove()" />
+            <span class="placeholder">images/projects/tinker-battles/1.PNG</span></div>
+          <figcaption>Main Menu</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <div class="thumb"><img src="../images/projects/tinker-battles/2.PNG" alt="" onerror="this.remove()" />
+            <span class="placeholder">images/projects/tinker-battles/2.PNG</span></div>
+          <figcaption>List Builder</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <div class="thumb"><img src="../images/projects/tinker-battles/3.PNG" alt="" onerror="this.remove()" />
+            <span class="placeholder">images/projects/tinker-battles/3.PNG</span></div>
+          <figcaption>In Game Screenshot</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <a class="back" href="../index.html#projects">← Back to all projects</a>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Christopher Madril</p>
+    <a href="https://www.linkedin.com/in/christopher-madril-493322220/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
