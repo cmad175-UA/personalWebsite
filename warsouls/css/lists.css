@@ -1,0 +1,197 @@
+/* ===== My Lists page (Tavern Ledger theme) =====
+   Loaded after main.css: reuses its fonts, colours, navbar, banner and footer. */
+
+.listsPage {
+    flex: 1;
+    padding: 40px 32px 64px;
+}
+
+.listsPage .sectionInner { max-width: 900px; }
+
+/* ---------- Buttons (red panel-010 border, like the section banners) ---------- */
+.newListButton,
+.createButton,
+.cancelButton {
+    font-family: "Germania One", Georgia, serif;
+    font-size: 1.4em;
+    color: var(--parchment);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+    cursor: pointer;
+    background: none;
+    padding: 0 18px 2px;
+    border-style: solid;
+    border-width: 16px;
+    border-image: url("../_KenneyAssets/ui/panel-010_red.png") 16 fill / 16px;
+    image-rendering: pixelated;
+    transition: transform .1s, filter .1s;
+}
+
+.cancelButton {
+    color: var(--ink);
+    text-shadow: none;
+    border-image-source: url("../_KenneyAssets/ui/panel-010_tavern.png");
+}
+
+.newListButton:hover,
+.createButton:hover,
+.cancelButton:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 4px 4px rgba(74, 47, 20, .35));
+}
+
+.newListButton {
+    display: block;
+    margin: -6px auto 30px;
+    font-size: 1.6em;
+}
+
+/* ---------- Saved lists ---------- */
+.listGrid {
+    display: grid;
+    gap: 16px;
+}
+
+.savedList {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 4px 10px;
+    cursor: pointer;
+    border-style: solid;
+    border-width: 24px;
+    border-image: url("../_KenneyAssets/ui/panel-010_tavern.png") 16 fill / 24px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 4px 6px rgba(74, 47, 20, .25));
+    transition: transform .1s, filter .1s;
+}
+
+.savedList:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 8px 10px rgba(74, 47, 20, .35));
+}
+
+.savedList img { image-rendering: auto; }
+
+.factionIcon {
+    width: 64px;
+    height: 64px;
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px var(--wood-dark);
+}
+
+.listInfo { flex: 1; min-width: 0; }
+
+.listInfo h2 {
+    margin: 0;
+    font-size: 1.7em;
+    color: var(--wood-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.listInfo p { margin: 2px 0 0; }
+
+.listFaction { font-size: 1.1em; color: var(--red); }
+
+.listDetails {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: .95em;
+    color: var(--wood);
+}
+
+.listPoints {
+    padding: 4px 14px;
+    font-size: 1.2em;
+    white-space: nowrap;
+    color: var(--parchment);
+    background: var(--wood);
+    border-radius: 999px;
+}
+
+.deleteList {
+    width: 30px;
+    height: 30px;
+    padding: 2px;
+    transition: transform .1s;
+}
+
+.deleteList:hover { transform: scale(1.2); }
+
+.emptyMessage {
+    margin: 10px 0 0;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.15em;
+    color: var(--wood-dark);
+}
+
+/* ---------- New list pop-up ---------- */
+#newListDialog {
+    width: min(440px, 90vw);
+    padding: 6px 14px 4px;
+    color: var(--ink);
+    background: none;
+    border-style: solid;
+    border-width: 32px;
+    border-image: url("../_KenneyAssets/ui/panel-010_tavern.png") 16 fill / 32px;
+    image-rendering: pixelated;
+    overflow: visible;
+}
+
+/* The dimmed area behind an open <dialog> */
+#newListDialog::backdrop {
+    background: rgba(40, 25, 10, .6);
+    backdrop-filter: blur(2px);
+}
+
+#newListDialog h2 {
+    margin: 0 0 14px;
+    text-align: center;
+    font-size: 2em;
+    font-weight: normal;
+    color: var(--wood-dark);
+}
+
+#newListDialog label {
+    display: block;
+    margin: 12px 0 4px;
+    font-size: 1.2em;
+}
+
+#newListDialog input,
+#newListDialog select {
+    width: 100%;
+    padding: 8px 10px;
+    font-family: Georgia, serif;
+    font-size: 1.05em;
+    color: var(--ink);
+    background: #fffaf0;
+    border: 2px solid var(--wood);
+    border-radius: 4px;
+}
+
+#newListDialog input:focus,
+#newListDialog select:focus {
+    outline: 3px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.formButtons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.formButtons button { font-size: 1.2em; }
+
+@media (max-width: 600px) {
+    .savedList { flex-wrap: wrap; }
+    .factionIcon { width: 48px; height: 48px; }
+}
+
+/* List total is over its points limit */
+.listPoints.overLimit { background: var(--red); }

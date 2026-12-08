@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarSouls · Rules</title>
+    <link rel="icon" href="_WarSoulsAssets/renders/WS_Monogram/WS_Monogram_TarnishedGoldBG_Black.png">
+    <link rel="stylesheet" href="css/main.css?v=7">
+    <link rel="stylesheet" href="css/rules.css?v=7">
+    <script src="js/rules.js?v=7"></script>
+</head>
+
+<body onload="setUpRules()">
+    <!-- Navbar: logo on the left, page links in the middle -->
+    <nav class="navbar">
+        <a href="main.html" class="navLogo"><img src="_WarSoulsAssets/renders/WarSouls_Logo_Transparent_BlackBacking.png" alt="WarSouls home"></a>
+        <div class="navLinks">
+            <a href="main.html">Home</a>
+            <a href="lists.html">Builder</a>
+            <a href="database.html">Database</a>
+            <a href="rules.html" class="active">Rules</a>
+        </div>
+    </nav>
+
+    <main class="rulesPage">
+        <!-- Sidebar: one link per section, with a dropdown of its subsections.
+             rules.js builds the list from the <h2>/<h3> headings below. -->
+        <aside class="rulesSidebar">
+            <div class="rulesTitle">
+                <h1>WarSouls Rules</h1>
+                <p></p>
+                <p class="version">Rules draft, version 0.1</p>
+            </div>
+            <ul class="sectionList" id="sectionList"></ul>
+        </aside>
+
+        <!-- The rules. Each <section> is one top-level section; only one is shown at a time.
+             Headings have ids like s7 (section 7) and s7-4 (subsection 7.4) so they can be linked to.
+             Copied from the "WarSouls Rules" Google Doc. -->
+        <article class="rulesContent" id="rulesContent">
+                <section class="ruleSection" id="s1">
+                    <h2>1. Introduction</h2>
+                    <h3 id="s1-1">1.1 About WarSouls</h3>
+                    <p>WarSouls is a tabletop miniatures wargame where two or more players command armies of whimsical fantasy warbands. The game uses six-sided dice (d6s), and combat is resolved by building a pool of attack dice and rolling it through hit, defence and wound steps.</p>
+                    <h3 id="s1-2">1.2 What You Need</h3>
+                    <ul>
+                        <li>Two armies of painted or unpainted miniatures</li>
+                        <li>Plenty of d6s for each player</li>
+                        <li>A tape measure marked in inches</li>
+                        <li>A battlefield with terrain</li>
+                        <li>Army lists (built with the WarSouls army builder)</li>
+                    </ul>
+                    <h3 id="s1-3">1.3 Numbers in This Draft</h3>
+                    <p>All points values, stats and spell values in this draft are placeholders. They will be balanced after playtesting.</p>
+                </section>
+
+                <section class="ruleSection" id="s2">
+                    <h2>2. Core Concepts</h2>
+                    <h3 id="s2-1">2.1 Dice</h3>
+                    <p>All rolls in WarSouls use d6s. Modifiers stack: add up every bonus and penalty on a roll first, then cap the total at +1 or -1 when the roll is made. For example, +3 and -1 make +2, which is applied as +1. A natural 6 always succeeds and a natural 1 always fails.</p>
+                    <h3 id="s2-2">2.2 Units and Models</h3>
+                    <p>Units are loose groups led by a unit leader. Every model in a unit must stay within 4" of its leader. Some abilities change this distance. Coherency is measured from the leader, and the leader is always the last model removed, so removing casualties never breaks a unit's coherency.</p>
+                    <h3 id="s2-3">2.3 Unit Profiles</h3>
+                    <p>Every unit has a card listing its stats, weapons and wargear options. A unit's stats are:</p>
+                    <ul>
+                        <li><strong>Move (M):</strong> how far the unit leader moves, in inches.</li>
+                        <li><strong>Skill:</strong> compared with the enemy's Skill to hit in melee.</li>
+                        <li><strong>Shoot:</strong> the roll needed to hit with ranged attacks.</li>
+                        <li><strong>Armour:</strong> the roll the defender needs on defence rolls.</li>
+                        <li><strong>Resolve:</strong> compared with a weapon's Might to wound.</li>
+                        <li><strong>Health:</strong> the damage a model can take before it is removed.</li>
+                        <li><strong>Soul:</strong> Soulmancers only. Adds soul dice to the army's soul pool each round.</li>
+                    </ul>
+                    <p>Each weapon has:</p>
+                    <ul>
+                        <li><strong>Range:</strong> how far a ranged weapon can shoot, in inches.</li>
+                        <li><strong>Attacks:</strong> the dice each model adds to the attack pool.</li>
+                        <li><strong>Initiative:</strong> the step the weapon strikes in.</li>
+                        <li><strong>Might:</strong> compared with the target's Resolve to wound.</li>
+                        <li><strong>Damage:</strong> the damage each wound deals.</li>
+                        <li><strong>Rules:</strong> special rules and effect keywords.</li>
+                    </ul>
+                    <p>Wargear options list the weapons and gear a unit can take, with the points cost of each.</p>
+                    <h3 id="s2-4">2.4 Unit Keywords</h3>
+                    <p>Every unit card lists the unit keywords that say what kind of unit it is.</p>
+                    <ul>
+                        <li><strong>Infantry:</strong> the default unit type, with no special rules.</li>
+                        <li><strong>Cavalry:</strong> gets Improve Attacks(x) in the Combat phase after it charges, with x shown on its card. It treats Obstacles as Difficult Ground.</li>
+                        <li><strong>Monster:</strong> can see over Obscuring terrain, and ignores Obstacles and Difficult Ground.</li>
+                        <li><strong>War Machine:</strong> cannot take the Run action.</li>
+                        <li><strong>Character:</strong> a single hero model that acts as its own unit. Characters cannot join other units. A Character within 3" of a friendly unit with 2 or more models cannot be targeted by the Shoot action. Other Characters cannot protect it this way.</li>
+                        <li><strong>Soulmancer(x):</strong> the unit can cast spells. x is the number of Study points it can spend when the army is built (<a class="ref" href="#s8-1">see 8.1</a>).</li>
+                        <li><strong>Unique:</strong> only 1 of this unit can be included in an army (<a class="ref" href="#s3">see 3</a>).</li>
+                    </ul>
+                    <h3 id="s2-5">2.5 Measuring</h3>
+                    <p>Distances are measured in inches. Combat range is 3". Line of sight and terrain are covered in section 10.</p>
+                </section>
+
+                <section class="ruleSection" id="s3">
+                    <h2>3. Building an Army</h2>
+                    <p>Before the game, players agree on a points limit. A standard game is 1,000 points. Army composition is loose, but every army must follow these rules:</p>
+                    <ul>
+                        <li><strong>Points limit:</strong> the army's total points cannot go over the agreed limit.</li>
+                        <li><strong>Characters:</strong> the army must include at least 1 Character. There is no maximum, so an army can be made entirely of Characters.</li>
+                        <li><strong>Duplicates:</strong> the army can include at most 3 copies of the same unit. Units only count as the same if they have exactly the same name.</li>
+                        <li><strong>One faction:</strong> every unit in the army must come from the same faction.</li>
+                        <li><strong>Unique:</strong> anything marked Unique, such as a named hero, is limited to 1 per army.</li>
+                        <li><strong>Unit size:</strong> each unit must have between the minimum and maximum number of models shown on its unit card.</li>
+                    </ul>
+                    <p>Soulmancers also choose their spells when the army is built (<a class="ref" href="#s8-1">see 8.1</a>).</p>
+                </section>
+
+                <section class="ruleSection" id="s4">
+                    <h2>4. Setting Up a Game</h2>
+                    <h3 id="s4-1">4.1 Battlefield</h3>
+                    <p>A standard 1,000-point game is played on a 44" × 60" battlefield.</p>
+                    <h3 id="s4-2">4.2 Deployment</h3>
+                    <p>Before deployment, players roll off. The winner deploys first, and the loser chooses which side of the battlefield each player deploys on. Players then take turns setting up one unit at a time in their own deployment zone, on opposite sides of the battlefield. The deployment maps below are a starting set:</p>
+                    <ul>
+                        <li><strong>Long Edge:</strong> each player deploys within 6" of their long edge of the battlefield.</li>
+                        <li><strong>Short Edge:</strong> each player deploys within 8" of their short edge of the battlefield.</li>
+                    </ul>
+                    <h3 id="s4-3">4.3 Game Length</h3>
+                    <p>A game lasts 5 rounds. Destroying the enemy army does not win the game or end it early. Even if a player has no units left and no way to bring any back, the game continues until the end of round 5. Bringing destroyed units back is meant to be common, through faction rules and Character abilities.</p>
+                    <h3 id="s4-4">4.4 Victory</h3>
+                    <p>Victory conditions come from missions (<a class="ref" href="#s12">see section 12</a>).</p>
+                </section>
+
+                <section class="ruleSection" id="s5">
+                    <h2>5. Turn Sequence</h2>
+                    <p>A game is played in rounds, and each round has four phases. In the Movement and Combat phases, players take turns activating one unit at a time until every unit has acted. At the start of the game, players roll off to decide who goes first. For now, this is a separate roll-off from the deployment roll-off. After that, the player who finishes activating all of their units first in a phase goes first in the next phase.</p>
+                    <ol>
+                        <li><strong>Start of Round:</strong> each player gathers their soul pool (<a class="ref" href="#s8-2">see 8.2</a>). Some abilities also trigger here.</li>
+                        <li><strong>Movement:</strong> units make standard moves, runs and charges.</li>
+                        <li><strong>Combat:</strong> units make ranged and melee attacks.</li>
+                        <li><strong>End of Round:</strong> nothing happens by default. Some abilities trigger here.</li>
+                    </ol>
+                    <p>Magic is not a phase of its own. Each spell says which phase it can be cast in, such as the Movement or Combat phase.</p>
+                </section>
+
+                <section class="ruleSection" id="s6">
+                    <h2>6. Actions</h2>
+                    <p>In every phase, each unit can take one action. Each action says which phase it can be used in. Casting a spell and using Counterspell also use the unit's action (<a class="ref" href="#s8">see section 8</a>). The generic actions below can be taken by every unit in the game.</p>
+                    <h3 id="s6-1">6.1 Movement Phase Actions</h3>
+                    <ul>
+                        <li><strong>Move:</strong> move the unit leader up to its Move (M) in inches, then place the rest of the unit within 4" of the leader. The unit cannot move within combat range of an enemy model.</li>
+                        <li><strong>Run:</strong> as Move, but the leader moves up to M + D6 inches. The unit cannot move within combat range of an enemy model.</li>
+                        <li><strong>Charge:</strong> as Move, but the leader moves up to M + D3 inches and the unit may move within combat range of enemy models. The unit gets Improve Initiative(1) until the end of the next Combat phase and cannot take the Shoot action in that phase.</li>
+                        <li><strong>Fortify:</strong> the unit gets Parry(1) and Shielded(1) until the end of the next Combat phase.</li>
+                        <li><strong>Disengage:</strong> if the unit is within combat range of an enemy model, it may take a Move action and must end that move outside combat range of every enemy model, but it cannot take any action in the next Combat phase.</li>
+                    </ul>
+                    <h3 id="s6-2">6.2 Combat Phase Actions</h3>
+                    <ul>
+                        <li><strong>Fight:</strong> if the unit is within combat range of an enemy unit, it makes a melee attack against any enemy units within combat range of it (<a class="ref" href="#s7-4">see 7.4</a>).</li>
+                        <li><strong>Shoot:</strong> if the unit is not within combat range of an enemy unit, and an enemy unit is within range (R") of at least one of its ranged weapons, it makes a ranged attack against any enemy units within range of its weapons. It cannot target an enemy unit that is within combat range of a friendly unit unless a rule allows it (<a class="ref" href="#s7-5">see 7.5</a>).</li>
+                    </ul>
+                </section>
+
+                <section class="ruleSection" id="s7">
+                    <h2>7. Combat</h2>
+                    <p>Each attack runs through five steps. Every effect in the game belongs to one step, based on what that step represents. Effects can add or remove dice from the pool, or modify the rolls themselves. The attacking player rolls to hit, the defending player rolls defence, and the attacking player rolls to wound.</p>
+                    <ol>
+                        <li><strong>Gather dice:</strong> weapon quality and the warrior's stamina. Rusting weapons and sapped stamina remove dice; invigorating effects add dice.</li>
+                        <li><strong>Hit:</strong> the warrior's skill and perception. A sandblast blurring their vision, a spell granting foresight or a spell slowing their muscles modifies this roll.</li>
+                        <li><strong>Defence:</strong> the weapon coming into contact with the armour. Extra armour plating and rusted armour modify this roll.</li>
+                        <li><strong>Wound:</strong> harm to both body and soul. A faithful zealot brushes off wounds, while a cursed weapon that damages the soul adds extra wound dice.</li>
+                        <li><strong>Damage:</strong> wounds are applied to the unit. Each wound deals damage equal to the weapon's Damage, which is 1 for most weapons. Effects such as a divine shield can block wounds here, and there is room for further soul effects.</li>
+                    </ol>
+                    <h3 id="s7-1">7.1 Attack Pools and Targets</h3>
+                    <p>Each weapon in a unit forms its own attack pool: the number of models carrying that weapon multiplied by the weapon's Attacks. For example, five models with scythes at 2 attacks each make a pool of 10 dice, and a champion with a trowel at 1 attack makes a separate pool of 1.</p>
+                    <p>When a unit makes a melee or ranged attack, its player chooses which models are attacking which enemy units. Those models' weapons are then gathered into pools, and the attacking player chooses the order in which the pools are resolved.</p>
+                    <h3 id="s7-2">7.2 Initiative</h3>
+                    <p>Every weapon has an initiative value, and a unit fights in the step of its lowest-initiative weapon. Units fight in initiative order, starting with the highest value and counting down. Within each step, players take turns activating their units, and all melee attacks in the step are made before any ranged attacks. Units with the same initiative attack in the same step, whether or not they are fighting each other.</p>
+                    <h3 id="s7-3">7.3 Taking Damage</h3>
+                    <p>Damage dealt during an initiative step is held on the unit it targets and is applied only after every unit in that step has finished attacking. At the end of the step, if the damage on a unit is equal to or greater than its Health, remove one model and reduce the damage by that amount. The defending player cannot remove the unit leader unless it is the last model left in the unit. Repeat until the damage is less than the unit's Health. Any leftover damage stays on the unit for the rest of the game.</p>
+                    <h3 id="s7-4">7.4 Melee Combat</h3>
+                    <p>Only models in base-to-base contact with an enemy model can make melee attacks, and only against the units whose models they are touching. To hit in melee, compare the attacker's Skill with the defender's Skill and find the roll needed on the chart below.</p>
+                    <table class="rulesTable">
+                        <tr><th>Attacker's Skill compared with defender's</th><th>Roll needed to hit</th></tr>
+                        <tr><td>Double or more</td><td>2+</td></tr>
+                        <tr><td>Higher</td><td>3+</td></tr>
+                        <tr><td>Equal</td><td>4+</td></tr>
+                        <tr><td>Lower</td><td>5+</td></tr>
+                        <tr><td>Half or less</td><td>6+</td></tr>
+                    </table>
+                    <p>The wound roll uses the same chart, comparing the weapon's Might with the target's Resolve.</p>
+                    <h3 id="s7-5">7.5 Ranged Combat</h3>
+                    <p>Ranged weapons have an initiative value too, which represents how quickly the weapon can be loaded. To hit with a ranged attack, roll equal to or higher than the Shoot value on the unit's card (for example, 4+). The wound roll uses the same Might against Resolve chart as melee (<a class="ref" href="#s7-4">see 7.4</a>).</p>
+                </section>
+
+                <section class="ruleSection" id="s8">
+                    <h2>8. Magic</h2>
+                    <h3 id="s8-1">8.1 Soulmancers and Studies</h3>
+                    <p>Spellcasters are called Soulmancers, and every Soulmancer has the Soulmancer(x) keyword. Soulmancer(x) is only used when building an army: x is the number of points the Soulmancer can spend on Studies. It is separate from Soul, which is used during the game to gather the soul pool.</p>
+                    <p>Spells are grouped into Studies. Each Study has three levels, with one spell per level. Points put into a Study unlock its levels in order: 1 point unlocks level 1, 2 points unlock levels 1 and 2, and 3 points unlock all three. A Soulmancer can split its points across Studies. For example, a Soulmancer(3) could take level 1 in three different Studies, level 3 in one Study, or level 2 in one Study and level 1 in another.</p>
+                    <p>A Soulmancer can choose from the generic Studies, which every faction can use, and from its own faction's Studies, in any mix.</p>
+                    <p>Each spell lists its name, its Study and level, the phase it can be cast in, its casting value, its effect and, for some spells, an Overpower bonus.</p>
+                    <h3 id="s8-2">8.2 Soul Pool</h3>
+                    <p>Units that can cast spells have a Soul characteristic. Most Soulmancers have Soul 1 or 2, and the most powerful have Soul 3. At the start of each round, each player gathers a pool of soul dice equal to the combined Soul of every unit in their army. Spells are cast by spending dice from this pool. Any soul dice left unspent carry over into the next round with no limit, so a player can save up dice for a powerful spell.</p>
+                    <h3 id="s8-3">8.3 Casting Spells</h3>
+                    <p>Spells are abilities, so casting one uses the unit's action for that phase. When a unit uses a spell ability, its player decides how many dice from the soul pool to spend, up to every die in the pool, then rolls them. Spent dice are removed from the pool whether or not the spell succeeds.</p>
+                    <p>Every spell has a casting value written as X/Y+. Y+ is the roll each die needs to count as a success, and X is the number of successes needed to cast the spell. For example, a 2/4+ spell needs at least two dice that roll 4 or higher.</p>
+                    <p>If the roll succeeds, the spell takes effect. If it fails, the spell fails and the unit cannot do anything else that phase.</p>
+                    <h3 id="s8-4">8.4 Overpowering</h3>
+                    <p>Some spells have an Overpower value, Z, which is higher than X. If the caster rolls Z or more successes, the spell takes its normal effect and also gets the bonus listed in its Overpower section. For example, a spell with a casting value of 3/4+ and Overpower 5 is cast with 3 successes and gets its bonus with 5 or more.</p>
+                    <h3 id="s8-5">8.5 Counterspell</h3>
+                    <p>When an enemy unit casts a spell, a player with a Soulmancer within 18" of the casting unit, and visible to it (<a class="ref" href="#s10-1">see 10.1</a>), can use that Soulmancer's Counterspell ability. Counterspell is an ability, so it uses the Soulmancer's action for that phase. A Soulmancer that has already taken an action this phase, such as Move, Fight or casting a spell, cannot use Counterspell.</p>
+                    <p>The countering player spends dice from their own soul pool and rolls them against the spell's Y+. If they score at least 2 more successes than the caster did, the spell fails. The unit that used Counterspell cannot do anything else that phase.</p>
+                    <h3 id="s8-6">8.6 Generic Studies</h3>
+                    <p>Every faction can use these two Studies. The spells below are a first draft.</p>
+                    <h4 id="s8-6-1">8.6.1 Study of Fury (offensive)</h4>
+                    <ul>
+                        <li><strong>Level 1, Quickened Stride:</strong> Movement phase, 2/3+. A friendly unit within 12" gets Improve Move(3) until the end of the phase.</li>
+                        <li><strong>Level 2, Battle Fervour:</strong> Combat phase, 3/4+. A friendly unit within 12" gets Improve Attacks(3) until the end of the phase. Overpower 5: it also gets Deadly(2).</li>
+                        <li><strong>Level 3, Soulrend:</strong> Combat phase, 4/4+. A visible enemy unit within 18" gets Worsen Resolve(2) and Worsen Armour(1) until the end of the round. Overpower 6: that unit also takes 3 damage.</li>
+                    </ul>
+                    <h4 id="s8-6-2">8.6.2 Study of Warding (defensive)</h4>
+                    <ul>
+                        <li><strong>Level 1, Veil of Mist:</strong> Movement phase, 2/3+. A friendly unit within 12" gets Shielded(2) until the end of the round.</li>
+                        <li><strong>Level 2, Soul Bulwark:</strong> Combat phase, 3/4+. A friendly unit within 12" gets Ward(2) and Tough(1) until the end of the phase. Overpower 5: it also gets Ignore Damage(2).</li>
+                        <li><strong>Level 3, Mend the Fallen:</strong> End of Round, 4/4+. Return D3 destroyed models to a friendly unit within 12". Overpower 6: return D6 models instead.</li>
+                    </ul>
+                </section>
+
+                <section class="ruleSection" id="s9">
+                    <h2>9. Effect Keywords</h2>
+                    <p>Effect keywords say exactly what an effect does. Spells and abilities can have flavourful names, but the keywords they use are written plainly. The (x) in a keyword is the size of the effect. Keywords that modify a roll stack and are then capped at +1/-1 (<a class="ref" href="#s2-1">see 2.1</a>). When the attacker's and the defender's keywords both apply, the attacker's keywords are applied first, then the defender's.</p>
+                    <h3 id="s9-1">9.1 Movement</h3>
+                    <ul>
+                        <li><strong>Improve Move(x):</strong> the unit adds x inches to its Move.</li>
+                        <li><strong>Worsen Move(x):</strong> the unit subtracts x inches from its Move.</li>
+                    </ul>
+                    <h3 id="s9-2">9.2 Gather Dice</h3>
+                    <ul>
+                        <li><strong>Improve Attacks(x):</strong> add x dice to the attack pool.</li>
+                        <li><strong>Worsen Attacks(x):</strong> remove x dice from the attack pool to a minimum of 1.</li>
+                    </ul>
+                    <h3 id="s9-3">9.3 Hit</h3>
+                    <ul>
+                        <li><strong>Improve Skill(x):</strong> add x to the unit's Skill.</li>
+                        <li><strong>Worsen Skill(x):</strong> subtract x from the unit's Skill.</li>
+                        <li><strong>Improve Melee(x):</strong> the attacker gets +x to melee hit rolls.</li>
+                        <li><strong>Worsen Melee(x):</strong> the attacker gets -x to melee hit rolls.</li>
+                        <li><strong>Improve Shoot(x):</strong> the attacker gets +x to ranged hit rolls.</li>
+                        <li><strong>Worsen Shoot(x):</strong> the attacker gets -x to ranged hit rolls.</li>
+                        <li><strong>Parry(x):</strong> the defending unit removes x successful melee hits.</li>
+                        <li><strong>Shielded(x):</strong> the defending unit removes x successful ranged hits.</li>
+                        <li><strong>Sure Strike(x):</strong> the attacker turns x missed melee hits into hits.</li>
+                        <li><strong>Sure Shot(x):</strong> the attacker turns x missed ranged hits into hits.</li>
+                    </ul>
+                    <h3 id="s9-4">9.4 Defence</h3>
+                    <ul>
+                        <li><strong>Improve Armour(x):</strong> the defender gets +x to defence rolls.</li>
+                        <li><strong>Worsen Armour(x):</strong> the defender gets -x to defence rolls.</li>
+                        <li><strong>Ward(x):</strong> the defending unit removes x failed defence rolls, so those hits are blocked.</li>
+                        <li><strong>Pierce(x):</strong> the attacker removes x successful defence rolls.</li>
+                    </ul>
+                    <h3 id="s9-5">9.5 Wound</h3>
+                    <ul>
+                        <li><strong>Improve Resolve(x):</strong> add x to the unit's Resolve.</li>
+                        <li><strong>Worsen Resolve(x):</strong> subtract x from the unit's Resolve.</li>
+                        <li><strong>Improve Might(x):</strong> add x to the weapon's Might.</li>
+                        <li><strong>Worsen Might(x):</strong> subtract x from the weapon's Might.</li>
+                        <li><strong>Tough(x):</strong> the defending unit removes x successful wound rolls.</li>
+                        <li><strong>Deadly(x):</strong> the attacker turns x failed wound rolls into successes.</li>
+                    </ul>
+                    <h3 id="s9-6">9.6 Damage</h3>
+                    <ul>
+                        <li><strong>Ignore Damage(x):</strong> the defending unit ignores x damage.</li>
+                        <li><strong>Improve Damage(x):</strong> add x to the weapon's Damage.</li>
+                        <li><strong>Worsen Damage(x):</strong> subtract x from the weapon's Damage.</li>
+                    </ul>
+                    <h3 id="s9-7">9.7 Initiative</h3>
+                    <ul>
+                        <li><strong>Improve Initiative(x):</strong> add x to the unit's initiative.</li>
+                        <li><strong>Worsen Initiative(x):</strong> subtract x from the unit's initiative.</li>
+                    </ul>
+                    <h3 id="s9-8">9.8 Range</h3>
+                    <ul>
+                        <li><strong>Improve Range(x):</strong> add x inches to the range of the unit's ranged weapons.</li>
+                        <li><strong>Worsen Range(x):</strong> subtract x inches from the range of the unit's ranged weapons.</li>
+                    </ul>
+                    <h3 id="s9-9">9.9 Magic</h3>
+                    <ul>
+                        <li><strong>Improve Soul(x):</strong> add x to the Soulmancer's Soul.</li>
+                        <li><strong>Worsen Soul(x):</strong> subtract x from the Soulmancer's Soul.</li>
+                    </ul>
+                </section>
+
+                <section class="ruleSection" id="s10">
+                    <h2>10. Terrain</h2>
+                    <p>Every terrain piece has a footprint, which is the area of its base. A piece is described by its name and a list of terrain keywords, for example "Ruined Wall: Obstacle, Cover".</p>
+                    <h3 id="s10-1">10.1 Line of Sight</h3>
+                    <p>Line of sight is worked out from footprints, not from the height of the actual terrain model. One unit can see another if any of its models can see any model in the target unit. Obscuring terrain blocks sight through its footprint, but units inside it or at its edge can see out and be seen.</p>
+                    <h3 id="s10-2">10.2 Being in Terrain</h3>
+                    <p>A unit is in a terrain piece if more than half of its models are within that piece's footprint.</p>
+                    <h3 id="s10-3">10.3 Terrain Keywords</h3>
+                    <ul>
+                        <li><strong>Obscuring:</strong> units cannot see through the footprint.</li>
+                        <li><strong>Cover:</strong> a unit in it gets Shielded(1) against ranged attacks.</li>
+                        <li><strong>Difficult Ground:</strong> a unit that moves through it gets Worsen Move(2) for that move.</li>
+                        <li><strong>Impassable:</strong> units cannot enter it.</li>
+                        <li><strong>Obstacle:</strong> a unit is behind an obstacle when the obstacle sits between it and the attacking unit. Against melee attacks, both units must be touching the obstacle, and the defender gets Parry(1). Against ranged attacks, only the defender must be touching it, and the defender gets Shielded(1).</li>
+                        <li><strong>Elevated:</strong> a unit in it can see over Obscuring terrain and gets Improve Shoot(1).</li>
+                    </ul>
+                </section>
+
+                <section class="ruleSection" id="s11">
+                    <h2>11. Factions</h2>
+                    <p>Faction rules, faction Studies and unit cards will be written once the core rules are done. Each faction will have its own rules for bringing destroyed units back, and each faction Study will have three spells, like the generic Studies.</p>
+                </section>
+
+                <section class="ruleSection" id="s12">
+                    <h2>12. Missions</h2>
+                    <p>Missions will be written once the core rules are done. They will set the victory conditions for a game and will use terrain pieces as objectives.</p>
+                </section>
+
+                <section class="ruleSection" id="s13">
+                    <h2>13. Glossary</h2>
+                    <ul>
+                        <li><strong>Action:</strong> what a unit does in a phase. Each unit takes one action per phase (<a class="ref" href="#s6">see 6</a>).</li>
+                        <li><strong>Attack pool:</strong> the dice rolled for one weapon in an attack: models with that weapon multiplied by its Attacks (<a class="ref" href="#s7-1">see 7.1</a>).</li>
+                        <li><strong>Casting value:</strong> a spell's X/Y+ value. X successes of Y or higher are needed to cast it (<a class="ref" href="#s8-3">see 8.3</a>).</li>
+                        <li><strong>Character:</strong> a single hero model that acts as its own unit (<a class="ref" href="#s2-4">see 2.4</a>).</li>
+                        <li><strong>Coherency:</strong> every model in a unit staying within 4" of its unit leader (<a class="ref" href="#s2-2">see 2.2</a>).</li>
+                        <li><strong>Combat range:</strong> 3". Units within combat range of an enemy can Fight and cannot Shoot (<a class="ref" href="#s6">see 6</a>).</li>
+                        <li><strong>Counterspell:</strong> an ability that lets a Soulmancer stop an enemy spell (<a class="ref" href="#s8-5">see 8.5</a>).</li>
+                        <li><strong>Deployment zone:</strong> the area a player sets up their army in (<a class="ref" href="#s4-2">see 4.2</a>).</li>
+                        <li><strong>Effect keyword:</strong> a plainly named effect, such as Parry(x) or Improve Move(x), used by spells, abilities and terrain (<a class="ref" href="#s9">see 9</a>).</li>
+                        <li><strong>Footprint:</strong> the area of a terrain piece's base (<a class="ref" href="#s10">see 10</a>).</li>
+                        <li><strong>In terrain:</strong> a unit with more than half of its models within a terrain piece's footprint (<a class="ref" href="#s10-2">see 10.2</a>).</li>
+                        <li><strong>Initiative step:</strong> one step of the Combat phase countdown, from the highest initiative to the lowest (<a class="ref" href="#s7-2">see 7.2</a>).</li>
+                        <li><strong>Overpower:</strong> a spell's bonus for rolling Z or more successes (<a class="ref" href="#s8-4">see 8.4</a>).</li>
+                        <li><strong>Round:</strong> one turn of the game, made up of four phases (<a class="ref" href="#s5">see 5</a>).</li>
+                        <li><strong>Soul:</strong> a Soulmancer's stat that adds dice to the soul pool each round (<a class="ref" href="#s8-2">see 8.2</a>).</li>
+                        <li><strong>Soul pool:</strong> a player's supply of soul dice for casting spells and Counterspell (<a class="ref" href="#s8-2">see 8.2</a>).</li>
+                        <li><strong>Soulmancer:</strong> a unit that can cast spells. Soulmancer(x) sets how many Study points it gets (<a class="ref" href="#s8-1">see 8.1</a>).</li>
+                        <li><strong>Study:</strong> a group of three spells, unlocked level by level (<a class="ref" href="#s8-1">see 8.1</a>).</li>
+                        <li><strong>Terrain keyword:</strong> a keyword that sets what a terrain piece does, such as Cover or Obstacle (<a class="ref" href="#s10-3">see 10.3</a>).</li>
+                        <li><strong>Unique:</strong> a unit or item that can only be taken once per army (<a class="ref" href="#s3">see 3</a>).</li>
+                        <li><strong>Unit keyword:</strong> a keyword that says what kind of unit it is, such as Infantry or Monster (<a class="ref" href="#s2-4">see 2.4</a>).</li>
+                        <li><strong>Unit leader:</strong> the model a unit moves and stays in coherency around. It is always the last model removed (<a class="ref" href="#s2-2">see 2.2</a>).</li>
+                        <li><strong>Visible:</strong> one unit can see another if any of its models can see any model in the target unit (<a class="ref" href="#s10-1">see 10.1</a>).</li>
+                    </ul>
+                </section>
+        </article>
+    </main>
+
+    <footer>
+        <img src="_WarSoulsAssets/renders/WS_Monogram/WS_Monogram_Transparent_White.png" alt="">
+        <p>WarSouls &middot; ISTA 329 Final Project &middot; UI art by Kenney (kenney.nl)</p>
+    </footer>
+</body>
+
+</html>

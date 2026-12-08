@@ -24,7 +24,7 @@
   <main class="project-page">
     <a class="back" href="../index.html#projects">← All projects</a>
 
-    <!-- ===== TITLE ===== -->
+  
     <h1>Arduino Projects</h1>
     <ul class="tags"><li>C++</li><li>3D Printing</li></ul>
     <p class="lead">A collection of projects using Arduinos and other electronics to make interactive experiences!</p>
@@ -33,55 +33,51 @@
       <img src="../images/projects/arduino.png" alt="Arduino projects" onerror="this.remove()" />
     </div>
 
-    <!--
-      EDIT BELOW: each <section> is one block of the page.
-      Delete any section you don't need, or copy one to add more.
-    -->
-
     <section>
       <h2>Overview</h2>
-      <p>What is this project, and why did you make it? A short paragraph or two works well here.</p>
+      <p>These are projects I made for a class called Creative Coding (ISTA 303).
+      This class unlocked a love for Arduinos and for integrating them into my 3D prints!</p>
     </section>
 
     <section>
       <h2>What I Built</h2>
       <ul class="bullets">
-        <li>A feature or system you built and what it does</li>
-        <li>Another feature</li>
-        <li>Something you're especially proud of</li>
+        <li>A mini arcade machine that plays Simon Says and Whack-a-Mole.</li>
+        <li>A case for the Arduino, made in OpenSCAD.</li>
+        <li>A fishing minigame.</li>
+        <li>A Skittles sorter.</li>
       </ul>
     </section>
 
     <section>
       <h2>Challenges &amp; What I Learned</h2>
-      <p>A problem you ran into, how you solved it, and what you'd do differently next time.</p>
+      <p>Learning Arduino and C++ was a steep learning curve, especially the Arduino side.
+      Coming from a software background, I found that hardware is noticeably slower to iterate on.
+      Having to wait for 3D printers and laser cutters to make new versions was kind of painful.
+      The hardest project I worked on was the Skittles sorter. It's the biggest of the projects, so to
+      cut down on iteration time, I chose to make it as modular as possible. That posed a few challenges,
+      mainly how to make the chutes modular.
+      <!-- You were partway through this sentence: "After sera…" (several?) Finish it and move it above this line. --></p>
     </section>
 
     <section>
       <h2>Gallery</h2>
-      <!-- Put extra images in images/projects/arduino-projects/ named 1.png, 2.png, 3.png (or change the paths) -->
+      
       <div class="gallery">
         <figure class="gallery-item">
-          <div class="thumb"><img src="../images/projects/arduino-projects/1.png" alt="" onerror="this.remove()" />
-            <span class="placeholder">images/projects/arduino-projects/1.png</span></div>
-          <figcaption>Caption for this image</figcaption>
-        </figure>
-        <figure class="gallery-item">
           <div class="thumb"><img src="../images/projects/arduino-projects/2.png" alt="" onerror="this.remove()" />
-            <span class="placeholder">images/projects/arduino-projects/2.png</span></div>
-          <figcaption>Caption for this image</figcaption>
         </figure>
         <figure class="gallery-item">
           <div class="thumb"><img src="../images/projects/arduino-projects/3.png" alt="" onerror="this.remove()" />
-            <span class="placeholder">images/projects/arduino-projects/3.png</span></div>
-          <figcaption>Caption for this image</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <div class="thumb"><img src="../images/projects/arduino-projects/4.png" alt="" onerror="this.remove()" />
         </figure>
       </div>
     </section>
 
     <section>
       <h2>Links</h2>
-      <!-- Replace # with real links (GitHub, itch.io, YouTube, MyMiniFactory…), or delete this section -->
       <div class="links">
         <a class="button" href="#" target="_blank" rel="noopener">View on GitHub</a>
         <a class="button button-outline" href="#" target="_blank" rel="noopener">Watch a demo</a>
@@ -97,5 +93,6 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="../lightbox.js"></script>
 </body>
 </html>

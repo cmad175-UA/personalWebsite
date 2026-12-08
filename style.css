@@ -115,6 +115,36 @@ a.card { display: block; text-decoration: none; color: inherit; }
 .gallery.phone .thumb img { padding: 0; object-fit: cover; }
 .gallery.phone .placeholder { color: var(--bg); border: none; }
 
+/* ----- Gallery popup (lightbox.js) ----- */
+.gallery img { cursor: zoom-in; transition: transform .2s; }
+.gallery .thumb:hover img { transform: scale(1.03); }
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: none;
+  align-items: center; justify-content: center; gap: 1rem; padding: 2rem;
+  background: rgba(20, 35, 27, .88); backdrop-filter: blur(4px);
+}
+.lightbox.open { display: flex; animation: lb-fade .2s ease; }
+@keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
+.lightbox figure { margin: 0; text-align: center; }
+.lightbox img {
+  max-width: min(90vw, 1200px); max-height: 82vh; border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .4); background: var(--surface);
+}
+.lightbox figcaption { color: var(--bg); margin-top: .8rem; font-size: .95rem; }
+.lightbox button {
+  background: rgba(245, 239, 225, .15); color: var(--bg); border: none; cursor: pointer;
+  width: 3rem; height: 3rem; border-radius: 50%; font-size: 2rem; line-height: 1; flex-shrink: 0;
+  transition: background .2s;
+}
+.lightbox button:hover { background: rgba(245, 239, 225, .3); }
+.lightbox .lb-close { position: absolute; top: 1.2rem; right: 1.2rem; }
+.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
+@media (max-width: 720px) {
+  .lightbox { padding: 1rem; gap: .3rem; }
+  .lightbox button { width: 2.4rem; height: 2.4rem; font-size: 1.6rem; }
+  .lightbox img { max-width: 78vw; }
+}
+
 /* ----- About ----- */
 .about p { color: var(--muted); max-width: 40rem; margin-top: 1rem; font-size: 1.05rem; }
 

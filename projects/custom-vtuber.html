@@ -24,7 +24,7 @@
   <main class="project-page">
     <a class="back" href="../index.html#projects">← All projects</a>
 
-    <!-- ===== TITLE ===== -->
+  
     <h1>Custom VTuber</h1>
     <ul class="tags"><li>Python</li><li>MediaPipe</li><li>Unity</li></ul>
     <p class="lead">A custom-built VTuber system using Google MediaPipe and Unity.</p>
@@ -33,55 +33,25 @@
       <img src="../images/projects/vtuber.png" alt="Custom VTuber avatar" onerror="this.remove()" />
     </div>
 
-    <!--
-      EDIT BELOW: each <section> is one block of the page.
-      Delete any section you don't need, or copy one to add more.
-    -->
+  
 
     <section>
       <h2>Overview</h2>
-      <p>What is this project, and why did you make it? A short paragraph or two works well here.</p>
+      <p>This is a custom-built VTubing solution that uses Google's MediaPipe package for
+      face tracking and sends that information to Unity to puppeteer a model.</p>
     </section>
 
     <section>
       <h2>What I Built</h2>
       <ul class="bullets">
-        <li>A feature or system you built and what it does</li>
-        <li>Another feature</li>
-        <li>Something you're especially proud of</li>
+        <li>A MediaPipe script that takes in a live video feed of the user and sends the data over a UDP connection.</li>
+        <li>A Unity project that receives that data and puppets a model.</li>
+        <li>A custom-made, rigged model that uses standard ARKit blendshapes for MediaPipe face tracking.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Challenges &amp; What I Learned</h2>
-      <p>A problem you ran into, how you solved it, and what you'd do differently next time.</p>
-    </section>
-
-    <section>
-      <h2>Gallery</h2>
-      <!-- Put extra images in images/projects/custom-vtuber/ named 1.png, 2.png, 3.png (or change the paths) -->
-      <div class="gallery">
-        <figure class="gallery-item">
-          <div class="thumb"><img src="../images/projects/custom-vtuber/1.png" alt="" onerror="this.remove()" />
-            <span class="placeholder">images/projects/custom-vtuber/1.png</span></div>
-          <figcaption>Caption for this image</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <div class="thumb"><img src="../images/projects/custom-vtuber/2.png" alt="" onerror="this.remove()" />
-            <span class="placeholder">images/projects/custom-vtuber/2.png</span></div>
-          <figcaption>Caption for this image</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <div class="thumb"><img src="../images/projects/custom-vtuber/3.png" alt="" onerror="this.remove()" />
-            <span class="placeholder">images/projects/custom-vtuber/3.png</span></div>
-          <figcaption>Caption for this image</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section>
       <h2>Links</h2>
-      <!-- Replace # with real links (GitHub, itch.io, YouTube, MyMiniFactory…), or delete this section -->
       <div class="links">
         <a class="button" href="#" target="_blank" rel="noopener">View on GitHub</a>
         <a class="button button-outline" href="#" target="_blank" rel="noopener">Watch a demo</a>
@@ -97,5 +67,6 @@
   </footer>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="../lightbox.js"></script>
 </body>
 </html>

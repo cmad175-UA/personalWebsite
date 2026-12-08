@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarSouls · Army Builder</title>
+    <link rel="icon" href="_WarSoulsAssets/renders/WS_Monogram/WS_Monogram_TarnishedGoldBG_Black.png">
+    <link rel="stylesheet" href="css/main.css?v=7">
+    <link rel="stylesheet" href="css/unitCard.css?v=7">
+    <link rel="stylesheet" href="css/builder.css?v=7">
+    <!-- Game classes first; factions.js then loads each faction file, which uses them -->
+    <script src="js/game/unitType.js?v=7"></script>
+    <script src="js/game/unit.js?v=7"></script>
+    <script src="js/game/weapon.js?v=7"></script>
+    <script src="js/game/studies.js?v=7"></script>
+    <!-- factions.js loads every faction file listed in it (js/game/factions/) -->
+    <script src="js/game/factions.js?v=7"></script>
+    <script src="js/listStorage.js?v=7"></script>
+    <script src="js/unitCardView.js?v=7"></script>
+    <script src="js/builder.js?v=7"></script>
+</head>
+
+<body class="builderPage" onload="loadCurrentList()">
+    <!-- Navbar: logo on the left, page links in the middle -->
+    <nav class="navbar">
+        <a href="main.html" class="navLogo"><img src="_WarSoulsAssets/renders/WarSouls_Logo_Transparent_BlackBacking.png" alt="WarSouls home"></a>
+        <div class="navLinks">
+            <a href="main.html">Home</a>
+            <a href="lists.html" class="active">Builder</a>
+            <a href="database.html">Database</a>
+            <a href="rules.html">Rules</a>
+        </div>
+    </nav>
+
+    <main class="builder">
+        <!-- Left: every unit you can take -->
+        <section class="panel">
+            <h1 class="panelTitle">Units</h1>
+            <div class="unitRepo column" id="unitRepo"></div>
+        </section>
+
+        <!-- Middle: your army -->
+        <section class="panel">
+            <h1 class="panelTitle" id="listName">Your Warband</h1>
+            <p class="listFactionLine"><span id="listFaction"></span> &middot; <a href="lists.html">My Lists</a></p>
+            <div class="roster column" id="roster">
+                <!-- Points total + limit, pinned to the top of the roster -->
+                <div class="rosterHeader">
+                    <h2 id="totalPts">0 / 1000 pts</h2>
+                    <label class="limitLabel">Points limit
+                        <input type="number" id="pointsLimit" min="50" step="50" value="1000">
+                    </label>
+                    <!-- Army rule checks (rules section 3), filled in by builder.js -->
+                    <ul id="armyChecks"></ul>
+                </div>
+                <div id="rosterList"></div>
+            </div>
+        </section>
+
+        <!-- Right: stats for the clicked unit -->
+        <section class="panel">
+            <h1 class="panelTitle">Unit Stats</h1>
+            <div class="stats column">
+                <div id="desc">
+                    <p class="hint">Click a unit to see its stats.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

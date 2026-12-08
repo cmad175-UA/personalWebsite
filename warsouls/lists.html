@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarSouls · My Lists</title>
+    <link rel="icon" href="_WarSoulsAssets/renders/WS_Monogram/WS_Monogram_TarnishedGoldBG_Black.png">
+    <link rel="stylesheet" href="css/main.css?v=7">
+    <link rel="stylesheet" href="css/lists.css?v=7">
+    <!-- Game classes first; factions.js then loads each faction file, which uses them -->
+    <script src="js/game/unitType.js?v=7"></script>
+    <script src="js/game/unit.js?v=7"></script>
+    <script src="js/game/weapon.js?v=7"></script>
+    <script src="js/game/studies.js?v=7"></script>
+    <!-- factions.js loads every faction file listed in it (js/game/factions/) -->
+    <script src="js/game/factions.js?v=7"></script>
+    <script src="js/listStorage.js?v=7"></script>
+    <script src="js/lists.js?v=7"></script>
+</head>
+
+<body onload="showLists()">
+    <!-- Navbar: logo on the left, page links in the middle -->
+    <nav class="navbar">
+        <a href="main.html" class="navLogo"><img src="_WarSoulsAssets/renders/WarSouls_Logo_Transparent_BlackBacking.png" alt="WarSouls home"></a>
+        <div class="navLinks">
+            <a href="main.html">Home</a>
+            <a href="lists.html" class="active">Builder</a>
+            <a href="database.html">Database</a>
+            <a href="rules.html">Rules</a>
+        </div>
+    </nav>
+
+    <main class="listsPage">
+        <div class="sectionInner">
+            <h1 class="banner">My Lists</h1>
+
+            <button class="newListButton" onclick="openNewListForm()">+ New List</button>
+
+            <!-- Saved lists are added here by lists.js -->
+            <div class="listGrid" id="listGrid"></div>
+
+            <p class="emptyMessage" id="emptyMessage">
+                You haven't made any lists yet. Hit <b>New List</b> to muster your first warband!
+            </p>
+        </div>
+    </main>
+
+    <!-- Pop-up form for a new list. <dialog> is built into HTML;
+         showModal() opens it and dims everything behind it. -->
+    <dialog id="newListDialog">
+        <form id="newListForm" onsubmit="submitNewList(event)">
+            <h2>New List</h2>
+
+            <label for="listNameInput">List name</label>
+            <input type="text" id="listNameInput" maxlength="40" placeholder="e.g. Thorns of the Old Wood" required>
+
+            <label for="factionSelect">Faction</label>
+            <select id="factionSelect"></select>
+
+            <label for="limitInput">Points limit</label>
+            <input type="number" id="limitInput" min="50" step="50" value="1000" required>
+
+            <div class="formButtons">
+                <button type="button" class="cancelButton" onclick="closeNewListForm()">Cancel</button>
+                <button type="submit" class="createButton">Create &amp; Build</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer>
+        <img src="_WarSoulsAssets/renders/WS_Monogram/WS_Monogram_Transparent_White.png" alt="">
+        <p>WarSouls &middot; ISTA 329 Final Project &middot; UI art by Kenney (kenney.nl)</p>
+    </footer>
+</body>
+
+</html>

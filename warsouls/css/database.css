@@ -1,0 +1,122 @@
+/* ===== Database page (Tavern Ledger theme) =====
+   Loaded after main.css and unitCard.css. */
+
+.databasePage {
+    flex: 1;
+    padding: 40px 32px 64px;
+}
+
+.databasePage .sectionInner { max-width: 1200px; }
+
+.intro {
+    margin: -10px 0 28px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.15em;
+    color: var(--wood-dark);
+}
+
+/* ---------- Faction grid ---------- */
+.factionGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.factionTile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 10px 4px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+    border-style: solid;
+    border-width: 32px;
+    border-image: url("../_KenneyAssets/ui/panel-010_tavern.png") 16 fill / 32px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 8px rgba(74, 47, 20, .3));
+    transition: transform .12s, filter .12s;
+}
+
+.factionTile:hover {
+    transform: translateY(-4px);
+    filter: drop-shadow(0 10px 12px rgba(74, 47, 20, .4));
+}
+
+.factionTile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 3px var(--wood-dark);
+    image-rendering: auto;
+}
+
+.factionTile h2 { margin: 14px 0 2px; font-size: 1.8em; color: var(--wood-dark); }
+.factionTile p { margin: 0; font-family: Georgia, serif; font-style: italic; color: var(--wood); }
+
+/* ---------- Unit cards ---------- */
+.backLink {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-size: 1.2em;
+    color: var(--wood-dark);
+    text-decoration: none;
+}
+
+.backLink:hover { color: var(--red); }
+
+/* Leader / Trooper / Other */
+.typeHeading {
+    margin: 26px 0 14px;
+    font-size: 1.8em;
+    color: var(--wood-dark);
+    border-bottom: 3px double var(--wood);
+}
+
+.unitGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.dbCard {
+    padding: 4px 8px 8px;
+    border-style: solid;
+    border-width: 32px;
+    border-image: url("../_KenneyAssets/ui/panel-010_tavern.png") 16 fill / 32px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 6px 8px rgba(74, 47, 20, .3));
+}
+
+/* pixelated is inherited: keep everything inside the card smooth */
+.dbCard * { image-rendering: auto; }
+
+@media (max-width: 600px) {
+    .unitGrid { grid-template-columns: 1fr; }
+    .dbCard { border-width: 20px; border-image-width: 20px; }
+}
+
+/* Faction description on the faction tile */
+.factionTile .factionBlurb {
+    margin-top: 8px;
+    font-style: normal;
+    font-size: .95em;
+    color: var(--ink);
+}
+
+/* Faction rules + faction Studies box above the unit cards */
+.factionRules {
+    margin: 0 0 10px;
+    padding: 4px 12px;
+    border-style: solid;
+    border-width: 24px;
+    border-image: url("../_KenneyAssets/ui/panel-010_tavern.png") 16 fill / 24px;
+    image-rendering: pixelated;
+}
+
+.factionRules * { image-rendering: auto; }
+.factionRules h2 { margin: 6px 0; font-size: 1.5em; font-weight: normal; color: var(--wood-dark); }
+.factionRules ul { margin: 0 0 8px; padding-left: 22px; font-family: Georgia, serif; line-height: 1.5; }
